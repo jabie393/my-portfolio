@@ -70,43 +70,77 @@ function startAnimations() {
   }
 }
 
-window.onload = function () {
+// Alur preloader tunggal: menunggu halaman selesai dimuat & progress 100%,
+// lalu jalankan ScrollReveal sebelum preloader memudar agar konten hanya muncul 1x.
+(function initPreloader() {
   const preloader = document.getElementById('preloader');
-  preloader.style.opacity = '0'; // Tambahkan animasi transisi
-  preloader.style.transition = 'opacity 0.5s ease';
+  if (!preloader) {
+    startAnimations();
+    return;
+  }
 
-  // Tunggu hingga transisi selesai, lalu hapus preloader dari DOM
-  setTimeout(() => {
-      preloader.style.display = 'none';
-
-      // Pastikan animasi ScrollReveal dimulai setelah preload selesai
-      startAnimations();
-  }, 500); // Sesuai dengan durasi transisi
-};
-
-document.addEventListener("DOMContentLoaded", () => {
-  const preloader = document.getElementById('preloader');
-  const progressText = document.querySelector('.progress-text');
-  const spinner = document.querySelector('.spinner');
-
+  const progressText = preloader.querySelector('.progress-text');
   let progress = 0;
+  let isWindowLoaded = document.readyState === 'complete';
+  let preloaderClosed = false;
 
-  // Simulasikan pemuatan menggunakan interval
+  if (!isWindowLoaded) {
+    window.addEventListener('load', () => {
+      isWindowLoaded = true;
+    }, { once: true });
+  }
+
+  function finishPreloader() {
+    if (preloaderClosed) return;
+    preloaderClosed = true;
+
+    if (progressText) {
+      progressText.textContent = '100%';
+    }
+
+    // Inisialisasi ScrollReveal saat preloader masih menutup layar (opacity: 1)
+    // supaya elemen langsung beranimasi masuk 1x tanpa sempat muncul statis dulu
+    startAnimations();
+
+    // Tunggu 2 frame agar style awal ScrollReveal (opacity: 0) sudah diterapkan sebelum fade-out
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        preloader.style.transition = 'opacity 0.5s ease';
+        preloader.style.opacity = '0';
+        preloader.style.pointerEvents = 'none';
+
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 500);
+      });
+    });
+  }
+
   const interval = setInterval(() => {
-      if (progress < 100) {
-          progress += 1;
-          progressText.textContent = `${progress}%`;
-      } else {
-          clearInterval(interval);
-          preloader.style.opacity = '0';
-          preloader.style.transition = 'opacity 0.5s ease';
-          setTimeout(() => {
-              preloader.style.display = 'none';
-              // startAnimations intentionally not called here to avoid double-invocation
-          }, 500);
+    if (!isWindowLoaded) {
+      // Naik bertahap hingga maksimal 95% sambil menunggu resource halaman selesai dimuat
+      if (progress < 95) {
+        progress += 1;
+        if (progressText) progressText.textContent = `${progress}%`;
       }
-  }, 30); // Percepat interval sesuai kebutuhan
-});
+      return;
+    }
+
+    // Setelah halaman siap (window load), percepat sisa progress menuju 100%
+    progress = Math.min(100, progress + 2);
+    if (progressText) progressText.textContent = `${progress}%`;
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      finishPreloader();
+    }
+  }, 20);
+
+  // Fallback keamanan agar preloader tidak pernah macet jika ada CDN/aset eksternal lambat
+  setTimeout(() => {
+    isWindowLoaded = true;
+  }, 4000);
+})();
 
 /*===== MENU SHOW =====*/
 const showMenu = (toggleId, navId) =>{
