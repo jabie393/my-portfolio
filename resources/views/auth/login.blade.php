@@ -51,7 +51,8 @@
             <h1>{{ __('Welcome back') }}</h1>
             <p>{{ __("Prove you're our master!") }}</p>
 
-            <form method="POST" action="{{ route('login.store') }}">
+            <form method="POST" action="{{ route('login.store') }}"
+                onsubmit="const b=this.querySelector('button[type=submit]');if(b.disabled)return false;b.disabled=true;">
                 @csrf
 
                 <div class="form-group">
