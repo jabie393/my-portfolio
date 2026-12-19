@@ -143,7 +143,7 @@
         <!-- HOME -->
         <section class="home bd-grid" id="home">
             <div class="home__data">
-                <h1 class="home__title">Hai, Saya👋<span class="home__title-color">Fahd</span>.<br>Programmer | Dev</h1>
+                <h1 class="home__title">Hai, Saya🗿<span class="home__title-color">Fahd</span>.<br>Programmer | Dev</h1>
 
                 <a href="https://wa.me/6283800667908?text=Halo%20min,%20Saya%20tertarik%20dengan%20layanan%20pembuatan%20Aplikasi%20anda!"
                     target="_blank" class="button bi-whatsapp"> Hubungi Saya!</a>
@@ -229,7 +229,8 @@
                             </div>
                             <div class="skills__body">
                                 <h3 class="skills__name">Backend Development</h3>
-                                <p class="skills__desc">Merancang logika server, REST API, dan pengelolaan basis data.</p>
+                                <p class="skills__desc">Merancang logika server, REST API, dan pengelolaan basis data.
+                                </p>
                                 <div class="skills__tags">
                                     <span class="skills__tag">PHP</span>
                                     <span class="skills__tag">Laravel</span>
@@ -246,7 +247,8 @@
                             </div>
                             <div class="skills__body">
                                 <h3 class="skills__name">Mobile Development</h3>
-                                <p class="skills__desc">Mengembangkan aplikasi mobile multiplatform dengan performa optimal.</p>
+                                <p class="skills__desc">Mengembangkan aplikasi mobile multiplatform dengan performa
+                                    optimal.</p>
                                 <div class="skills__tags">
                                     <span class="skills__tag">Dart</span>
                                     <span class="skills__tag">Flutter</span>
@@ -262,7 +264,8 @@
                             </div>
                             <div class="skills__body">
                                 <h3 class="skills__name">UI/UX Design</h3>
-                                <p class="skills__desc">Merancang antarmuka yang estetis, intuitif, dan ramah pengguna.</p>
+                                <p class="skills__desc">Merancang antarmuka yang estetis, intuitif, dan ramah pengguna.
+                                </p>
                                 <div class="skills__tags">
                                     <span class="skills__tag">Wireframing</span>
                                     <span class="skills__tag">Prototyping</span>
